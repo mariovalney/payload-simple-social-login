@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-05
+
+### Added
+
+- CSS class hooks on the admin login block so it can be styled without overriding the inline styles: `simple-social-login` on the container, `simple-social-login__separator` on the "or login with" text, `simple-social-login__buttons` on the buttons wrapper, and `simple-social-login__button` plus a per-provider `simple-social-login__button--{id}` (`simple-social-login__button--google`, `simple-social-login__button--microsoft`) on each button
+
+### Notes
+
+- Backward compatible: the Payload `btn` classes and the inline styles on the buttons are unchanged
+
 ## [1.1.3] - 2026-10-11
 
 ### Security
@@ -120,6 +130,7 @@ First stable release.
 - The plugin does not auto-create users or link/unlink OAuth accounts; apps own that via `findUserCallback` when needed
 - Provider access tokens are not stored; only the Payload session cookie is issued
 
+[1.2.0]: https://github.com/mariovalney/payload-simple-social-login/releases/tag/v1.2.0
 [1.1.3]: https://github.com/mariovalney/payload-simple-social-login/releases/tag/v1.1.3
 [1.1.2]: https://github.com/mariovalney/payload-simple-social-login/releases/tag/v1.1.2
 [1.1.1]: https://github.com/mariovalney/payload-simple-social-login/releases/tag/v1.1.1
