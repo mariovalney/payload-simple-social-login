@@ -16,6 +16,8 @@ export type SocialLoginButtonsProps = {
   providers: SocialLoginButtonProvider[]
 }
 
+const baseClass = 'simple-social-login'
+
 export const SocialLoginButtons = ({ providers }: SocialLoginButtonsProps) => {
   const { t } = useTranslation<PluginTranslationsObject, PluginTranslationKeys>()
 
@@ -24,8 +26,9 @@ export const SocialLoginButtons = ({ providers }: SocialLoginButtonsProps) => {
   }
 
   return (
-    <div style={{ textAlign: 'center' }}>
+    <div className={baseClass} style={{ textAlign: 'center' }}>
       <p
+        className={`${baseClass}__separator`}
         style={{
           marginBottom: 'var(--spacing-2)',
           opacity: 0.7,
@@ -33,10 +36,10 @@ export const SocialLoginButtons = ({ providers }: SocialLoginButtonsProps) => {
       >
         {t('plugin-simple-social-login:orLoginWith')}
       </p>
-      <div style={{ display: 'flex', flexDirection: 'column' }}>
+      <div className={`${baseClass}__buttons`} style={{ display: 'flex', flexDirection: 'column' }}>
         {providers.map((provider) => (
           <a
-            className="btn btn--style-primary btn--size-large btn--withoutPopup"
+            className={`btn btn--style-primary btn--size-large btn--withoutPopup ${baseClass}__button ${baseClass}__button--${provider.id}`}
             href={provider.href}
             key={provider.id}
             style={{ marginBottom: 'var(--spacing-2)' }}
